@@ -1,0 +1,1468 @@
+{
+  "version": 1,
+  "parts": [
+    {
+      "id": "bb_1",
+      "type": "breadboard-full",
+      "parentId": null,
+      "terminals": [],
+      "position": {
+        "x": -0.017639020024580964,
+        "y": 0,
+        "z": 0.015080596407944152
+      },
+      "properties": {}
+    },
+    {
+      "id": "esp32_1",
+      "type": "esp32-devkit-v1",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "VIN",
+          "connection": "2b"
+        },
+        {
+          "name": "3V3",
+          "connection": "2i"
+        },
+        {
+          "name": "GND_L",
+          "connection": "3b"
+        },
+        {
+          "name": "GND_R",
+          "connection": "3i"
+        },
+        {
+          "name": "IO13",
+          "connection": "4b"
+        },
+        {
+          "name": "IO15",
+          "connection": "4i"
+        },
+        {
+          "name": "IO12",
+          "connection": "5b"
+        },
+        {
+          "name": "IO2",
+          "connection": "5i"
+        },
+        {
+          "name": "IO14",
+          "connection": "6b"
+        },
+        {
+          "name": "IO4",
+          "connection": "6i"
+        },
+        {
+          "name": "IO27",
+          "connection": "7b"
+        },
+        {
+          "name": "RX2",
+          "connection": "7i"
+        },
+        {
+          "name": "IO26",
+          "connection": "8b"
+        },
+        {
+          "name": "TX2",
+          "connection": "8i"
+        },
+        {
+          "name": "IO25",
+          "connection": "9b"
+        },
+        {
+          "name": "IO5",
+          "connection": "9i"
+        },
+        {
+          "name": "IO33",
+          "connection": "10b"
+        },
+        {
+          "name": "IO18",
+          "connection": "10i"
+        },
+        {
+          "name": "IO32",
+          "connection": "11b"
+        },
+        {
+          "name": "IO19",
+          "connection": "11i"
+        },
+        {
+          "name": "IO35",
+          "connection": "12b"
+        },
+        {
+          "name": "IO21",
+          "connection": "12i"
+        },
+        {
+          "name": "IO34",
+          "connection": "13b"
+        },
+        {
+          "name": "RX0",
+          "connection": "13i"
+        },
+        {
+          "name": "VN",
+          "connection": "14b"
+        },
+        {
+          "name": "TX0",
+          "connection": "14i"
+        },
+        {
+          "name": "VP",
+          "connection": "15b"
+        },
+        {
+          "name": "IO22",
+          "connection": "15i"
+        },
+        {
+          "name": "EN",
+          "connection": "16b"
+        },
+        {
+          "name": "IO23",
+          "connection": "16i"
+        }
+      ],
+      "position": {
+        "x": -0.060199999999999976,
+        "y": 0.004500000000000003,
+        "z": 0
+      },
+      "properties": {}
+    },
+    {
+      "id": "btn_water",
+      "type": "push-button",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "A1",
+          "connection": "26e"
+        },
+        {
+          "name": "B1",
+          "connection": "26f"
+        },
+        {
+          "name": "A2",
+          "connection": "27e"
+        },
+        {
+          "name": "B2",
+          "connection": "27f"
+        }
+      ],
+      "position": {
+        "x": -0.013969999999999993,
+        "y": 0.0045000000000000005,
+        "z": 0
+      },
+      "properties": {}
+    },
+    {
+      "id": "btn_pain",
+      "type": "push-button",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "A1",
+          "connection": "31e"
+        },
+        {
+          "name": "B1",
+          "connection": "31f"
+        },
+        {
+          "name": "A2",
+          "connection": "32e"
+        },
+        {
+          "name": "B2",
+          "connection": "32f"
+        }
+      ],
+      "position": {
+        "x": -0.001269999999999996,
+        "y": 0.0045000000000000005,
+        "z": 0
+      },
+      "properties": {}
+    },
+    {
+      "id": "btn_washroom",
+      "type": "push-button",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "A1",
+          "connection": "36e"
+        },
+        {
+          "name": "B1",
+          "connection": "36f"
+        },
+        {
+          "name": "A2",
+          "connection": "37e"
+        },
+        {
+          "name": "B2",
+          "connection": "37f"
+        }
+      ],
+      "position": {
+        "x": 0.011430000000000006,
+        "y": 0.0045000000000000005,
+        "z": 0
+      },
+      "properties": {}
+    },
+    {
+      "id": "btn_help",
+      "type": "push-button",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "A1",
+          "connection": "41e"
+        },
+        {
+          "name": "B1",
+          "connection": "41f"
+        },
+        {
+          "name": "A2",
+          "connection": "42e"
+        },
+        {
+          "name": "B2",
+          "connection": "42f"
+        }
+      ],
+      "position": {
+        "x": 0.024130000000000002,
+        "y": 0.0045000000000000005,
+        "z": 0
+      },
+      "properties": {}
+    },
+    {
+      "id": "btn_confirm",
+      "type": "push-button",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "A1",
+          "connection": "46e"
+        },
+        {
+          "name": "B1",
+          "connection": "46f"
+        },
+        {
+          "name": "A2",
+          "connection": "47e"
+        },
+        {
+          "name": "B2",
+          "connection": "47f"
+        }
+      ],
+      "position": {
+        "x": 0.03683,
+        "y": 0.0045000000000000005,
+        "z": 0
+      },
+      "properties": {}
+    },
+    {
+      "id": "btn_reset",
+      "type": "push-button",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "A1",
+          "connection": "51e"
+        },
+        {
+          "name": "B1",
+          "connection": "51f"
+        },
+        {
+          "name": "A2",
+          "connection": "52e"
+        },
+        {
+          "name": "B2",
+          "connection": "52f"
+        }
+      ],
+      "position": {
+        "x": 0.049530000000000005,
+        "y": 0.0045000000000000005,
+        "z": 0
+      },
+      "properties": {}
+    },
+    {
+      "id": "btn_backup",
+      "type": "push-button",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "A1",
+          "connection": "56e"
+        },
+        {
+          "name": "B1",
+          "connection": "56f"
+        },
+        {
+          "name": "A2",
+          "connection": "57e"
+        },
+        {
+          "name": "B2",
+          "connection": "57f"
+        }
+      ],
+      "position": {
+        "x": 0.06223000000000001,
+        "y": 0.0045000000000000005,
+        "z": 0
+      },
+      "properties": {}
+    },
+    {
+      "id": "oled_1",
+      "type": "oled-128x64",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "GND",
+          "connection": "21j"
+        },
+        {
+          "name": "VCC",
+          "connection": "22j"
+        },
+        {
+          "name": "SCL",
+          "connection": "23j"
+        },
+        {
+          "name": "SDA",
+          "connection": "24j"
+        }
+      ],
+      "position": {
+        "x": -0.023939999999999996,
+        "y": 0.0045000000000000005,
+        "z": 0.02597
+      },
+      "properties": {}
+    },
+    {
+      "id": "r_buzzer",
+      "type": "resistor-100",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "pin1",
+          "connection": "20a"
+        },
+        {
+          "name": "pin2",
+          "connection": "24a"
+        }
+      ],
+      "position": {
+        "x": -0.025399999999999995,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "buzzer_1",
+      "type": "piezo-buzzer",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "plus",
+          "connection": "33j"
+        },
+        {
+          "name": "minus",
+          "connection": "35j"
+        }
+      ],
+      "position": {
+        "x": 0.0050800000000000055,
+        "y": 0.0045000000000000005,
+        "z": 0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "r_led",
+      "type": "resistor-68",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "pin1",
+          "connection": "21e"
+        },
+        {
+          "name": "pin2",
+          "connection": "25e"
+        }
+      ],
+      "position": {
+        "x": -0.02286,
+        "y": 0.0045000000000000005,
+        "z": -0.00381
+      },
+      "properties": {}
+    },
+    {
+      "id": "led_1",
+      "type": "led-red",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "anode",
+          "connection": "22b"
+        },
+        {
+          "name": "cathode",
+          "connection": "23b"
+        }
+      ],
+      "position": {
+        "x": -0.02412999999999999,
+        "y": 0.0045000000000000005,
+        "z": -0.01143
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_esp32_1_GND_L",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "3a"
+        }
+      ],
+      "position": {
+        "x": -0.07366,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_bb_1_rail_top_negative_1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "rail_top_negative_1"
+        }
+      ],
+      "position": {
+        "x": -0.07747,
+        "y": 0.0045000000000000005,
+        "z": -0.024300000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_btn_water_B1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "26g"
+        }
+      ],
+      "position": {
+        "x": -0.015239999999999995,
+        "y": 0.0045000000000000005,
+        "z": 0.00635
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_esp32_1_IO13",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "4a"
+        }
+      ],
+      "position": {
+        "x": -0.07111999999999999,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_btn_water_A1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "26a"
+        }
+      ],
+      "position": {
+        "x": -0.015239999999999995,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_bb_1_rail_top_negative_2",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "rail_top_negative_2"
+        }
+      ],
+      "position": {
+        "x": -0.07493,
+        "y": 0.0045000000000000005,
+        "z": -0.024300000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_btn_pain_B1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "31g"
+        }
+      ],
+      "position": {
+        "x": -0.002539999999999992,
+        "y": 0.0045000000000000005,
+        "z": 0.00635
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_esp32_1_IO27",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "7a"
+        }
+      ],
+      "position": {
+        "x": -0.0635,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_btn_pain_A1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "31a"
+        }
+      ],
+      "position": {
+        "x": -0.002539999999999992,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_bb_1_rail_top_negative_3",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "rail_top_negative_3"
+        }
+      ],
+      "position": {
+        "x": -0.07239,
+        "y": 0.0045000000000000005,
+        "z": -0.024300000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_btn_washroom_B1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "36g"
+        }
+      ],
+      "position": {
+        "x": 0.010160000000000011,
+        "y": 0.0045000000000000005,
+        "z": 0.00635
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_esp32_1_IO14",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "6a"
+        }
+      ],
+      "position": {
+        "x": -0.06603999999999999,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_btn_washroom_A1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "36a"
+        }
+      ],
+      "position": {
+        "x": 0.010160000000000011,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_bb_1_rail_top_negative_4",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "rail_top_negative_4"
+        }
+      ],
+      "position": {
+        "x": -0.06985,
+        "y": 0.0045000000000000005,
+        "z": -0.024300000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_btn_help_B1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "41g"
+        }
+      ],
+      "position": {
+        "x": 0.02286,
+        "y": 0.0045000000000000005,
+        "z": 0.00635
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_esp32_1_IO26",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "8a"
+        }
+      ],
+      "position": {
+        "x": -0.06095999999999999,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_btn_help_A1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "41a"
+        }
+      ],
+      "position": {
+        "x": 0.02286,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_bb_1_rail_top_negative_5",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "rail_top_negative_5"
+        }
+      ],
+      "position": {
+        "x": -0.06731000000000001,
+        "y": 0.0045000000000000005,
+        "z": -0.024300000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_btn_confirm_B1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "46g"
+        }
+      ],
+      "position": {
+        "x": 0.03556,
+        "y": 0.0045000000000000005,
+        "z": 0.00635
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_esp32_1_IO25",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "9a"
+        }
+      ],
+      "position": {
+        "x": -0.05841999999999999,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_btn_confirm_A1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "46a"
+        }
+      ],
+      "position": {
+        "x": 0.03556,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_bb_1_rail_top_negative_6",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "rail_top_negative_6"
+        }
+      ],
+      "position": {
+        "x": -0.06223,
+        "y": 0.0045000000000000005,
+        "z": -0.024300000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_btn_reset_B1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "51g"
+        }
+      ],
+      "position": {
+        "x": 0.048260000000000004,
+        "y": 0.0045000000000000005,
+        "z": 0.00635
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_esp32_1_IO33",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "10a"
+        }
+      ],
+      "position": {
+        "x": -0.05588,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_btn_reset_A1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "51a"
+        }
+      ],
+      "position": {
+        "x": 0.048260000000000004,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_bb_1_rail_top_negative_7",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "rail_top_negative_7"
+        }
+      ],
+      "position": {
+        "x": -0.05969,
+        "y": 0.0045000000000000005,
+        "z": -0.024300000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_btn_backup_B1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "56g"
+        }
+      ],
+      "position": {
+        "x": 0.06095999999999999,
+        "y": 0.0045000000000000005,
+        "z": 0.00635
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_esp32_1_IO32",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "11a"
+        }
+      ],
+      "position": {
+        "x": -0.05334,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_btn_backup_A1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "56a"
+        }
+      ],
+      "position": {
+        "x": 0.06095999999999999,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_bb_1_rail_top_negative_8",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "rail_top_negative_8"
+        }
+      ],
+      "position": {
+        "x": -0.05715,
+        "y": 0.0045000000000000005,
+        "z": -0.024300000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_oled_1_VCC",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "22f"
+        }
+      ],
+      "position": {
+        "x": -0.025399999999999992,
+        "y": 0.0045000000000000005,
+        "z": 0.00381
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_esp32_1_3V3",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "2j"
+        }
+      ],
+      "position": {
+        "x": -0.07619999999999999,
+        "y": 0.0045000000000000005,
+        "z": 0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_oled_1_GND",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "21f"
+        }
+      ],
+      "position": {
+        "x": -0.02794,
+        "y": 0.0045000000000000005,
+        "z": 0.00381
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_bb_1_rail_top_negative_9",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "rail_top_negative_9"
+        }
+      ],
+      "position": {
+        "x": -0.05461,
+        "y": 0.0045000000000000005,
+        "z": -0.024300000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_oled_1_SCL",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "23f"
+        }
+      ],
+      "position": {
+        "x": -0.02285999999999999,
+        "y": 0.0045000000000000005,
+        "z": 0.00381
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_esp32_1_IO22",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "15j"
+        }
+      ],
+      "position": {
+        "x": -0.043179999999999996,
+        "y": 0.0045000000000000005,
+        "z": 0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_oled_1_SDA",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "24f"
+        }
+      ],
+      "position": {
+        "x": -0.020319999999999994,
+        "y": 0.0045000000000000005,
+        "z": 0.00381
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_esp32_1_IO21",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "12j"
+        }
+      ],
+      "position": {
+        "x": -0.0508,
+        "y": 0.0045000000000000005,
+        "z": 0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_esp32_1_IO4",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "6j"
+        }
+      ],
+      "position": {
+        "x": -0.06603999999999999,
+        "y": 0.0045000000000000005,
+        "z": 0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_r_buzzer_pin1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "20b"
+        }
+      ],
+      "position": {
+        "x": -0.030479999999999997,
+        "y": 0.0045000000000000005,
+        "z": -0.01143
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_r_buzzer_pin2",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "24b"
+        }
+      ],
+      "position": {
+        "x": -0.020319999999999994,
+        "y": 0.0045000000000000005,
+        "z": -0.01143
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_buzzer_1_plus",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "33f"
+        }
+      ],
+      "position": {
+        "x": 0.0025400000000000062,
+        "y": 0.0045000000000000005,
+        "z": 0.00381
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_buzzer_1_minus",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "35f"
+        }
+      ],
+      "position": {
+        "x": 0.007620000000000004,
+        "y": 0.0045000000000000005,
+        "z": 0.00381
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_bb_1_rail_top_negative_10",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "rail_top_negative_10"
+        }
+      ],
+      "position": {
+        "x": -0.05206999999999999,
+        "y": 0.0045000000000000005,
+        "z": -0.024300000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_esp32_1_TX2",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "8j"
+        }
+      ],
+      "position": {
+        "x": -0.06095999999999999,
+        "y": 0.0045000000000000005,
+        "z": 0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_r_led_pin1",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "21b"
+        }
+      ],
+      "position": {
+        "x": -0.02794,
+        "y": 0.0045000000000000005,
+        "z": -0.01143
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_r_led_pin2",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "25a"
+        }
+      ],
+      "position": {
+        "x": -0.017779999999999994,
+        "y": 0.0045000000000000005,
+        "z": -0.013970000000000002
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_led_1_anode",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "22c"
+        }
+      ],
+      "position": {
+        "x": -0.025399999999999992,
+        "y": 0.0045000000000000005,
+        "z": -0.00889
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_led_1_cathode",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "23c"
+        }
+      ],
+      "position": {
+        "x": -0.02285999999999999,
+        "y": 0.0045000000000000005,
+        "z": -0.00889
+      },
+      "properties": {}
+    },
+    {
+      "id": "we_bb_1_rail_top_negative_11",
+      "type": "wire-end",
+      "parentId": "bb_1",
+      "terminals": [
+        {
+          "name": "t1",
+          "connection": "rail_top_negative_11"
+        }
+      ],
+      "position": {
+        "x": -0.04699,
+        "y": 0.0045000000000000005,
+        "z": -0.024300000000000002
+      },
+      "properties": {}
+    }
+  ],
+  "wires": [
+    {
+      "id": "w_1",
+      "color": "black",
+      "from": "we_esp32_1_GND_L",
+      "to": "we_bb_1_rail_top_negative_1"
+    },
+    {
+      "id": "w_2",
+      "color": "yellow",
+      "from": "we_btn_water_B1",
+      "to": "we_esp32_1_IO13"
+    },
+    {
+      "id": "w_3",
+      "color": "black",
+      "from": "we_btn_water_A1",
+      "to": "we_bb_1_rail_top_negative_2"
+    },
+    {
+      "id": "w_4",
+      "color": "yellow",
+      "from": "we_btn_pain_B1",
+      "to": "we_esp32_1_IO27"
+    },
+    {
+      "id": "w_5",
+      "color": "black",
+      "from": "we_btn_pain_A1",
+      "to": "we_bb_1_rail_top_negative_3"
+    },
+    {
+      "id": "w_6",
+      "color": "yellow",
+      "from": "we_btn_washroom_B1",
+      "to": "we_esp32_1_IO14"
+    },
+    {
+      "id": "w_7",
+      "color": "black",
+      "from": "we_btn_washroom_A1",
+      "to": "we_bb_1_rail_top_negative_4"
+    },
+    {
+      "id": "w_8",
+      "color": "yellow",
+      "from": "we_btn_help_B1",
+      "to": "we_esp32_1_IO26"
+    },
+    {
+      "id": "w_9",
+      "color": "black",
+      "from": "we_btn_help_A1",
+      "to": "we_bb_1_rail_top_negative_5"
+    },
+    {
+      "id": "w_10",
+      "color": "yellow",
+      "from": "we_btn_confirm_B1",
+      "to": "we_esp32_1_IO25"
+    },
+    {
+      "id": "w_11",
+      "color": "black",
+      "from": "we_btn_confirm_A1",
+      "to": "we_bb_1_rail_top_negative_6"
+    },
+    {
+      "id": "w_12",
+      "color": "yellow",
+      "from": "we_btn_reset_B1",
+      "to": "we_esp32_1_IO33"
+    },
+    {
+      "id": "w_13",
+      "color": "black",
+      "from": "we_btn_reset_A1",
+      "to": "we_bb_1_rail_top_negative_7"
+    },
+    {
+      "id": "w_14",
+      "color": "yellow",
+      "from": "we_btn_backup_B1",
+      "to": "we_esp32_1_IO32"
+    },
+    {
+      "id": "w_15",
+      "color": "black",
+      "from": "we_btn_backup_A1",
+      "to": "we_bb_1_rail_top_negative_8"
+    },
+    {
+      "id": "w_16",
+      "color": "red",
+      "from": "we_oled_1_VCC",
+      "to": "we_esp32_1_3V3"
+    },
+    {
+      "id": "w_17",
+      "color": "black",
+      "from": "we_oled_1_GND",
+      "to": "we_bb_1_rail_top_negative_9"
+    },
+    {
+      "id": "w_18",
+      "color": "yellow",
+      "from": "we_oled_1_SCL",
+      "to": "we_esp32_1_IO22"
+    },
+    {
+      "id": "w_19",
+      "color": "yellow",
+      "from": "we_oled_1_SDA",
+      "to": "we_esp32_1_IO21"
+    },
+    {
+      "id": "w_20",
+      "color": "orange",
+      "from": "we_esp32_1_IO4",
+      "to": "we_r_buzzer_pin1"
+    },
+    {
+      "id": "w_21",
+      "color": "yellow",
+      "from": "we_r_buzzer_pin2",
+      "to": "we_buzzer_1_plus"
+    },
+    {
+      "id": "w_22",
+      "color": "black",
+      "from": "we_buzzer_1_minus",
+      "to": "we_bb_1_rail_top_negative_10"
+    },
+    {
+      "id": "w_23",
+      "color": "orange",
+      "from": "we_esp32_1_TX2",
+      "to": "we_r_led_pin1"
+    },
+    {
+      "id": "w_24",
+      "color": "yellow",
+      "from": "we_r_led_pin2",
+      "to": "we_led_1_anode"
+    },
+    {
+      "id": "w_25",
+      "color": "black",
+      "from": "we_led_1_cathode",
+      "to": "we_bb_1_rail_top_negative_11"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Render free-tier blueprint
+# Place this file at the ROOT of your git repository.
+# Render reads it on every push and builds automatically.
+#
+# Render free-tier notes:
+#   - The service spins down after 15 minutes of inactivity.
+#   - The first HTTP request after a cold start adds ~30 s.
+#   - Keep the service warm by opening the dashboard tab — the
+#     Socket.io heartbeat is enough to prevent spin-down.
+#   - There is no charge for the free tier (as of 2024).
+
+services:
+  - type: web
+    name: touchvox-dashboard
+    env: node
+    plan: free
+    rootDir: server          # where package.json and server.js live
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production

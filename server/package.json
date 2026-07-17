@@ -1,0 +1,17 @@
+{
+  "name": "touchvox-dashboard",
+  "version": "1.0.0",
+  "description": "TouchVox nurse dashboard — real-time message relay for Scheme 1 (Direct Icon Tap)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

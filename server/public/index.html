@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TouchVox — Nurse Dashboard</title>
+  <style>
+    /* ── Design tokens ─────────────────────────────────────────────────── */
+    :root {
+      --bg:            #0d1117;
+      --surface:       #161b22;
+      --surface-hi:    #1f2937;
+      --border:        #30363d;
+      --text:          #e6edf3;
+      --text-muted:    #7d8590;
+      --blue:          #58a6ff;
+      --green:         #3fb950;
+      --amber:         #d29922;
+      --amber-glow:    rgba(210, 153, 34, 0.18);
+      --red:           #f85149;
+      --font:          -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --mono:          'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ────────────────────────────────────────────────────────── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: -0.4px;
+    }
+    .logo b { color: var(--text); font-weight: 700; }
+    .scheme-tag {
+      margin-left: 10px;
+      font-size: 0.68rem;
+      background: var(--surface-hi);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 100px;
+      vertical-align: middle;
+    }
+    .conn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .conn-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background .3s, box-shadow .3s;
+    }
+    .conn-dot.live {
+      background: var(--green);
+      box-shadow: 0 0 5px var(--green);
+    }
+    .conn-dot.dead { background: var(--red); }
+
+    /* ── Stats bar ─────────────────────────────────────────────────────── */
+    .statsbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+    .statsbar-left { display: flex; gap: 20px; }
+    .stat { color: var(--text-muted); }
+    .stat strong { color: var(--text); }
+    .stat.alert strong { color: var(--amber); }
+    .last-activity { color: var(--text-muted); font-size: 0.75rem; }
+
+    /* ── Main ──────────────────────────────────────────────────────────── */
+    main {
+      flex: 1;
+      padding: 20px;
+    }
+    .empty {
+      text-align: center;
+      padding: 80px 24px;
+      color: var(--text-muted);
+    }
+    .empty h2 { font-size: 1rem; color: var(--text); margin-bottom: 6px; }
+    .empty p  { font-size: 0.85rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .hidden { display: none !important; }
+
+    /* ── Room card ─────────────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      position: relative;
+      transition: border-color .25s, box-shadow .25s, opacity .25s;
+    }
+    .card.pending {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 1px var(--amber-glow), 0 0 22px var(--amber-glow);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    .card.resolved {
+      border-color: var(--green);
+      opacity: 0.68;
+    }
+    .card.flash {
+      animation: card-flash .55s ease forwards;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 10px var(--amber-glow); }
+      50%       { box-shadow: 0 0 28px rgba(210,153,34,.32); }
+    }
+    @keyframes card-flash {
+      0%   { background: rgba(88,166,255,.14); }
+      100% { background: var(--surface); }
+    }
+
+    /* card header */
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .room-label { font-size: .65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; }
+    .room-num   { font-size: 1.7rem; font-weight: 800; color: var(--blue); line-height: 1.1; }
+    .badge {
+      font-size: .65rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .badge.pending  { background: rgba(210,153,34,.14); color: var(--amber); border: 1px solid rgba(210,153,34,.4); }
+    .badge.resolved { background: rgba(63,185,80,.1);  color: var(--green); border: 1px solid rgba(63,185,80,.3);  }
+
+    /* card body */
+    .patient  { font-size: .95rem; font-weight: 600; margin-bottom: 2px; }
+    .msg-type { font-size: .75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 14px; }
+
+    /* timestamps block */
+    .ts-block {
+      background: var(--surface-hi);
+      border-radius: 7px;
+      padding: 9px 11px;
+      margin-bottom: 14px;
+      font-size: .72rem;
+      font-family: var(--mono);
+    }
+    .ts-row {
+      display: flex;
+      justify-content: space-between;
+      line-height: 1.9;
+    }
+    .ts-row .lbl { color: var(--text-muted); }
+    .ts-row .val { color: var(--text); }
+    .lag-chip {
+      display: inline-block;
+      font-size: .67rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-left: 5px;
+      background: rgba(88,166,255,.1);
+      color: var(--blue);
+      border: 1px solid rgba(88,166,255,.2);
+    }
+    .lag-chip.slow {
+      background: rgba(248,81,73,.1);
+      color: var(--red);
+      border-color: rgba(248,81,73,.25);
+    }
+
+    /* acknowledge button */
+    .ack-btn {
+      width: 100%;
+      padding: 9px;
+      background: linear-gradient(135deg, #a36400, #d29922);
+      border: none;
+      border-radius: 7px;
+      color: #0d0a00;
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity .15s, transform .1s;
+    }
+    .ack-btn:hover  { opacity: .88; }
+    .ack-btn:active { transform: scale(.97); }
+    .ack-time {
+      font-size: .72rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding-top: 6px;
+    }
+
+    /* ── Timing log ─────────────────────────────────────────────────────── */
+    .log-section { padding: 0 20px 24px; }
+    .log-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: .75rem;
+      margin-bottom: 8px;
+      transition: border-color .15s, color .15s;
+    }
+    .log-toggle:hover { border-color: var(--blue); color: var(--blue); }
+    .log-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .log-cols {
+      display: grid;
+      grid-template-columns: 72px 185px 95px 95px 72px 72px 80px;
+      gap: 6px;
+    }
+    .log-head {
+      padding: 7px 12px;
+      background: var(--surface-hi);
+      border-bottom: 1px solid var(--border);
+      font-size: .67rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .log-body { max-height: 190px; overflow-y: auto; }
+    .log-row {
+      padding: 5px 12px;
+      border-bottom: 1px solid rgba(48,54,61,.5);
+      font-size: .7rem;
+      font-family: var(--mono);
+      color: var(--text-muted);
+    }
+    .log-row:hover { background: var(--surface-hi); }
+    .log-row .c-room  { color: var(--blue); }
+    .log-row .c-good  { color: var(--green); }
+    .log-row .c-ok    { color: var(--amber); }
+    .log-row .c-bad   { color: var(--red); }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div>
+    <span class="logo">Touch<b>Vox</b></span>
+    <span class="scheme-tag">Scheme 1 — Direct Icon Tap</span>
+  </div>
+  <div class="conn">
+    <div class="conn-dot" id="dot"></div>
+    <span id="connLabel">Connecting...</span>
+  </div>
+</header>
+
+<!-- Stats bar -->
+<div class="statsbar">
+  <div class="statsbar-left">
+    <div class="stat alert">Active calls: <strong id="statPending">0</strong></div>
+    <div class="stat">Total today: <strong id="statTotal">0</strong></div>
+    <div class="stat">Rooms: <strong id="statRooms">0</strong></div>
+  </div>
+  <div class="last-activity" id="lastAct">No activity yet</div>
+</div>
+
+<!-- Cards -->
+<main id="main">
+  <div class="empty" id="empty">
+    <h2>Waiting for patient signals</h2>
+    <p>Cards appear here the moment a room taps an icon — no refresh needed.</p>
+  </div>
+  <div class="grid hidden" id="grid"></div>
+</main>
+
+<!-- Timing log -->
+<div class="log-section">
+  <button class="log-toggle" id="logToggleBtn" onclick="toggleLog()">Show Timing Log</button>
+  <div class="log-wrap hidden" id="logWrap">
+    <div class="log-head log-cols">
+      <span>Room</span>
+      <span>Message ID</span>
+      <span>Received</span>
+      <span>Displayed</span>
+      <span>HTTP lag</span>
+      <span>Push lag</span>
+      <span>End-to-end</span>
+    </div>
+    <div class="log-body" id="logBody"></div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+'use strict';
+
+// ── State ─────────────────────────────────────────────────────────────────────
+// rooms: Map<roomNumber, latestEntry>
+const rooms = new Map();
+let totalMsgs = 0;
+let logOpen   = false;
+
+// ── Socket.io ─────────────────────────────────────────────────────────────────
+const socket = io();   // auto-connects to same origin
+
+socket.on('connect',    ()      => setConn(true));
+socket.on('disconnect', ()      => setConn(false));
+
+socket.on('newMessage', (entry) => {
+  const browserTs = Date.now();
+  ingestMessage(entry, browserTs, false);
+});
+
+socket.on('messageAcknowledged', ({ messageId, roomNumber, acknowledgedAt }) => {
+  applyAck(String(roomNumber), messageId, acknowledgedAt);
+});
+
+// ── Initial load ──────────────────────────────────────────────────────────────
+socket.on('connect', async () => {
+  try {
+    const res  = await fetch('/messages');
+    const list = await res.json();
+    const now  = Date.now();
+    list.forEach(e => ingestMessage(e, now, true));
+  } catch (_) {}
+});
+
+// ── Ingest message ────────────────────────────────────────────────────────────
+function ingestMessage(entry, browserTs, isRestore) {
+  entry.roomNumber = String(entry.roomNumber);
+  rooms.set(entry.roomNumber, entry);
+  totalMsgs++;
+
+  renderCard(entry, !isRestore);
+  refreshStats();
+
+  if (!isRestore) {
+    const pushLag = browserTs - entry.serverTimestamp;
+    appendLog(entry, browserTs, pushLag);
+    document.getElementById('lastAct').textContent =
+      'Last: Room ' + entry.roomNumber + ' at ' + fmtTime(entry.serverTimestamp);
+  }
+
+  showGrid();
+}
+
+// ── Render / refresh card ─────────────────────────────────────────────────────
+function renderCard(entry, flash) {
+  const grid   = document.getElementById('grid');
+  const cardId = 'card-' + entry.roomNumber.replace(/\W/g, '_');
+  let   card   = document.getElementById(cardId);
+
+  if (!card) {
+    card = document.createElement('div');
+    card.id = cardId;
+    grid.appendChild(card);
+  }
+
+  const isPending = !entry.acknowledged;
+  card.className  = 'card ' + (isPending ? 'pending' : 'resolved');
+
+  if (flash) {
+    card.classList.add('flash');
+    card.addEventListener('animationend', () => card.classList.remove('flash'), { once: true });
+  }
+
+  const lagHtml = (entry.httpLag !== null && entry.httpLag !== undefined)
+    ? `<span class="lag-chip${entry.httpLag > 600 ? ' slow' : ''}">${entry.httpLag} ms HTTP</span>`
+    : '';
+
+  const ackRow = (entry.acknowledged && entry.acknowledgedAt)
+    ? `<div class="ts-row"><span class="lbl">Acknowledged</span><span class="val">${fmtTime(entry.acknowledgedAt)}</span></div>`
+    : '';
+
+  const footer = isPending
+    ? `<button class="ack-btn"
+         onclick="sendAck('${esc(entry.messageId)}', '${esc(entry.roomNumber)}')">
+         Acknowledge
+       </button>`
+    : `<div class="ack-time">Acknowledged at ${fmtTime(entry.acknowledgedAt)}</div>`;
+
+  card.innerHTML = `
+    <div class="card-top">
+      <div>
+        <div class="room-label">Room</div>
+        <div class="room-num">${esc(entry.roomNumber)}</div>
+      </div>
+      <div class="badge ${isPending ? 'pending' : 'resolved'}">
+        ${isPending ? 'Call active' : 'Resolved'}
+      </div>
+    </div>
+    <div class="patient">${esc(entry.patientName)}</div>
+    <div class="msg-type">${esc((entry.messageType || 'Alert').toUpperCase())}</div>
+    <div class="ts-block">
+      <div class="ts-row">
+        <span class="lbl">Message ID</span>
+        <span class="val">${esc(entry.messageId)}</span>
+      </div>
+      <div class="ts-row">
+        <span class="lbl">Received</span>
+        <span class="val">${fmtTime(entry.serverTimestamp)} ${lagHtml}</span>
+      </div>
+      ${ackRow}
+    </div>
+    ${footer}
+  `;
+}
+
+// ── Apply acknowledgment from server broadcast ────────────────────────────────
+function applyAck(roomNumber, messageId, acknowledgedAt) {
+  const entry = rooms.get(roomNumber);
+  if (entry && entry.messageId === messageId) {
+    entry.acknowledged  = true;
+    entry.acknowledgedAt = acknowledgedAt;
+    renderCard(entry, false);
+    refreshStats();
+  }
+}
+
+// ── Acknowledge button ────────────────────────────────────────────────────────
+async function sendAck(messageId, roomNumber) {
+  try {
+    const res = await fetch('/acknowledge', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ messageId })
+    });
+    if (!res.ok) throw new Error('Server returned ' + res.status);
+    // Card will update via the 'messageAcknowledged' socket event
+  } catch (err) {
+    alert('Acknowledge failed: ' + err.message);
+  }
+}
+
+// ── Stats ─────────────────────────────────────────────────────────────────────
+function refreshStats() {
+  let pending = 0;
+  for (const [, e] of rooms) if (!e.acknowledged) pending++;
+  document.getElementById('statPending').textContent = pending;
+  document.getElementById('statTotal').textContent   = totalMsgs;
+  document.getElementById('statRooms').textContent   = rooms.size;
+}
+
+// ── Log panel ─────────────────────────────────────────────────────────────────
+function appendLog(entry, browserTs, pushLag) {
+  const body  = document.getElementById('logBody');
+  const row   = document.createElement('div');
+  row.className = 'log-row log-cols';
+
+  const httpLag  = entry.httpLag;
+  const totalLag = entry.deviceTimestamp ? browserTs - entry.deviceTimestamp : null;
+
+  const lagClass = (ms, threshLow, threshHigh) =>
+    ms === null ? '' : ms < threshLow ? 'c-good' : ms < threshHigh ? 'c-ok' : 'c-bad';
+
+  row.innerHTML = `
+    <span class="c-room">${esc(entry.roomNumber)}</span>
+    <span>${esc(entry.messageId)}</span>
+    <span>${fmtTime(entry.serverTimestamp)}</span>
+    <span>${fmtTime(browserTs)}</span>
+    <span class="${lagClass(httpLag, 200, 800)}">${httpLag !== null ? httpLag + ' ms' : 'N/A'}</span>
+    <span class="${lagClass(pushLag, 100, 500)}">${pushLag} ms</span>
+    <span class="${lagClass(totalLag, 400, 1200)}">${totalLag !== null ? totalLag + ' ms' : 'N/A'}</span>
+  `;
+  body.prepend(row);     // newest entry on top
+}
+
+function toggleLog() {
+  logOpen = !logOpen;
+  document.getElementById('logWrap').classList.toggle('hidden', !logOpen);
+  document.getElementById('logToggleBtn').textContent =
+    logOpen ? 'Hide Timing Log' : 'Show Timing Log';
+}
+
+// ── Connection indicator ──────────────────────────────────────────────────────
+function setConn(live) {
+  document.getElementById('dot').className       = 'conn-dot ' + (live ? 'live' : 'dead');
+  document.getElementById('connLabel').textContent = live ? 'Live' : 'Disconnected';
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function showGrid() {
+  document.getElementById('empty').classList.add('hidden');
+  document.getElementById('grid').classList.remove('hidden');
+}
+
+function fmtTime(ms) {
+  if (!ms) return '—';
+  return new Date(ms).toLocaleTimeString('en-US', {
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+  });
+}
+
+function esc(s) {
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
