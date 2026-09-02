@@ -78,7 +78,11 @@ app.post('/message', (req, res) => {
   // Instant push to all dashboard clients
   io.emit('newMessage', entry);
 
-  res.json({ status: 'ok', serverTimestamp });
+  res.json({
+    status: 'ok',
+    serverTimestamp,
+    httpLag
+  });
 });
 
 // ── POST /acknowledge ─────────────────────────────────────────────────────────
