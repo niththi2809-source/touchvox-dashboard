@@ -52,16 +52,6 @@
       letter-spacing: -0.4px;
     }
     .logo b { color: var(--text); font-weight: 700; }
-    .scheme-tag {
-      margin-left: 10px;
-      font-size: 0.68rem;
-      background: var(--surface-hi);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 2px 8px;
-      border-radius: 100px;
-      vertical-align: middle;
-    }
     .conn {
       display: flex;
       align-items: center;
@@ -188,21 +178,6 @@
     }
     .ts-row .lbl { color: var(--text-muted); }
     .ts-row .val { color: var(--text); }
-    .lag-chip {
-      display: inline-block;
-      font-size: .67rem;
-      padding: 1px 5px;
-      border-radius: 4px;
-      margin-left: 5px;
-      background: rgba(88,166,255,.1);
-      color: var(--blue);
-      border: 1px solid rgba(88,166,255,.2);
-    }
-    .lag-chip.slow {
-      background: rgba(248,81,73,.1);
-      color: var(--red);
-      border-color: rgba(248,81,73,.25);
-    }
 
     /* acknowledge button */
     .ack-btn {
@@ -284,7 +259,6 @@
 <header>
   <div>
     <span class="logo">Touch<b>Vox</b></span>
-    <span class="scheme-tag">Scheme 1 — Direct Icon Tap</span>
   </div>
   <div class="conn">
     <div class="conn-dot" id="dot"></div>
@@ -402,10 +376,6 @@ function renderCard(entry, flash) {
     card.addEventListener('animationend', () => card.classList.remove('flash'), { once: true });
   }
 
-  const lagHtml = (entry.httpLag !== null && entry.httpLag !== undefined)
-    ? `<span class="lag-chip${entry.httpLag > 600 ? ' slow' : ''}">${entry.httpLag} ms HTTP</span>`
-    : '';
-
   const ackRow = (entry.acknowledged && entry.acknowledgedAt)
     ? `<div class="ts-row"><span class="lbl">Acknowledged</span><span class="val">${fmtTime(entry.acknowledgedAt)}</span></div>`
     : '';
@@ -436,7 +406,7 @@ function renderCard(entry, flash) {
       </div>
       <div class="ts-row">
         <span class="lbl">Received</span>
-        <span class="val">${fmtTime(entry.serverTimestamp)} ${lagHtml}</span>
+        <span class="val">${fmtTime(entry.serverTimestamp)}</span>
       </div>
       ${ackRow}
     </div>
